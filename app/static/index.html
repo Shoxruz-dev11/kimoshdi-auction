@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6727d5">
+  <title>Kimoshdi — Jonli auksion</title>
+  <link rel="stylesheet" href="/static/style.css?v=20261226b">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Kimoshdi bosh sahifa">
+      <span class="brand-mark">K</span><span>Kimoshdi</span>
+    </a>
+    <form id="search-form" class="search-box" role="search">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="auction-search" type="search" placeholder="Lotlarni qidiring..." aria-label="Lotlarni qidiring">
+      <button type="submit" class="search-submit">Qidirish</button>
+    </form>
+    <div class="header-actions">
+      <button id="header-auth" class="button secondary" type="button">Kirish</button>
+      <button id="header-create" class="button primary hidden" type="button">＋ Lot joylash</button>
+      <div id="account-menu" class="account-menu hidden">
+        <button id="account" class="account" type="button" aria-expanded="false">
+          <span class="account-avatar">U</span><span id="account-label" class="account-label"></span><span class="chevron">⌄</span>
+        </button>
+        <div id="account-dropdown" class="account-dropdown hidden">
+          <div class="dropdown-title">Sizning hisobingiz</div>
+          <button id="logout" type="button">Chiqish</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="category-nav" aria-label="Auksion filtrlari">
+    <div class="category-inner">
+      <button type="button" class="category-link active" data-filter="all">Barcha lotlar</button>
+      <button type="button" class="category-link" data-filter="open"><span class="live-dot"></span>Jonli auksionlar</button>
+      <button type="button" class="category-link" data-filter="scheduled">Tez orada</button>
+      <button type="button" class="category-link" data-filter="sold">Yakunlangan</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-copy">
+        <span class="live-pill"><span></span> HAR SONIYA MUHIM</span>
+        <h1>Topilmalaringizni<br><span>kimoshdida</span> toping.</h1>
+        <p>Yaxshi buyumlar, qiziqarli takliflar va jonli savdo — barchasi bir joyda.</p>
+        <div class="hero-highlights">
+          <span><b>1 000 000</b> boshlang‘ich tanga</span>
+          <span><b>Jonli</b> narx yangilanishi</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+        <div class="floating-card card-back"><span>YANGI TAKLIF</span><strong>250 000</strong><small>tanga</small></div>
+        <div class="hero-product"><span class="product-glow"></span><span class="product-box">⌚</span></div>
+        <div class="floating-card card-front"><span class="live-dot"></span><strong>Jonli savdo</strong><small>Vaqt tugashiga 00:28</small></div>
+      </div>
+      <div id="auth-panel" class="auth-card">
+        <div class="auth-heading"><span class="auth-icon">↗</span><div><h2>Auksionga qo‘shiling</h2><p>Hisobingizni oching yoki kiring</p></div></div>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-mode="login">Kirish</button>
+          <button type="button" class="auth-tab" data-auth-mode="register">Ro‘yxatdan o‘tish</button>
+        </div>
+        <form id="auth-form">
+          <label id="username-label" class="hidden">Foydalanuvchi nomi<input name="username" minlength="3" maxlength="40" autocomplete="username"></label>
+          <label id="login-identifier-label">Username yoki Gmail<input name="login_identifier" type="text" autocomplete="username" placeholder="Username yoki Gmail manzilingiz" required></label>
+          <label id="email-label" class="hidden">Gmail manzili<input name="email" type="email" autocomplete="email"></label>
+          <label>Parol<input name="password" type="password" minlength="8" autocomplete="current-password" required></label>
+          <button type="submit" class="button primary auth-submit" id="auth-submit">Davom etish</button>
+          <p id="auth-message" class="form-message" aria-live="polite"></p>
+          <p class="remember-note">✓ Kirgan hisobingiz eslab qolinadi</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Auksion xususiyatlari">
+      <div><span class="trust-icon">⚡</span><span><b>Jonli takliflar</b><small>Hamma uchun bir vaqtda</small></span></div>
+      <div><span class="trust-icon">◈</span><span><b>Xavfsiz hisob</b><small>Tangalaringiz nazoratda</small></span></div>
+      <div><span class="trust-icon">↗</span><span><b>Adolatli savdo</b><small>Har bir taklif hisobda</small></span></div>
+    </section>
+
+    <section id="create-panel" class="panel hidden">
+      <div class="section-heading">
+        <div><p class="eyebrow">SOTUVCHI UCHUN</p><h2>Yangi lot joylash</h2></div>
+        <button id="close-create" class="icon-button" type="button" aria-label="Yopish">×</button>
+      </div>
+      <form id="auction-form" class="auction-form">
+        <label>Lot nomi<input name="title" maxlength="120" required></label>
+        <label>Rasm manzili (ixtiyoriy)<input name="image_url" type="url" placeholder="https://..."></label>
+        <label class="wide">Tavsif<textarea name="description" rows="2" maxlength="10000"></textarea></label>
+        <label>Boshlang‘ich narx<input name="start_price" type="number" min="1" step="1" required></label>
+        <label>Minimal qadam<input name="min_increment" type="number" min="1" step="1" value="1000" required></label>
+        <label>Boshlanish vaqti<input name="starts_at" type="datetime-local" required></label>
+        <label>Tugash vaqti<input name="ends_at" type="datetime-local" required></label>
+        <label>Yashirin minimal narx<input name="reserve_price" type="number" min="1" step="1"></label>
+        <label>Darhol sotib olish narxi<input name="buy_now_price" type="number" min="1" step="1"></label>
+        <div class="wide create-actions"><button class="button primary" type="submit">Lotni e’lon qilish</button><span id="create-message" class="form-message"></span></div>
+      </form>
+    </section>
+
+    <section class="listings">
+      <div class="section-heading listings-heading">
+        <div><p class="eyebrow">SIZ UCHUN</p><h2 id="listing-title">Ommabop lotlar</h2></div>
+        <div id="market-status" class="market-status" aria-live="polite"></div>
+      </div>
+      <div id="auctions" class="auction-grid"></div>
+    </section>
+  </main>
+  <footer class="footer"><span class="brand"><span class="brand-mark">K</span><span>Kimoshdi</span></span><span>Yaxshi topilma — yaxshi taklifdan boshlanadi.</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js?v=20261226a" defer></script>
+</body>
+</html>
